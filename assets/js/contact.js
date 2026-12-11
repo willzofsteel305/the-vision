@@ -1,4 +1,3 @@
-const CONTACT_EMAIL = "willzofsteel305@gmail.com";
 const MIN_HUMAN_TIME_MS = 2500;
 
 function setFormStatus(statusNode, message, type = "info") {
@@ -17,59 +16,33 @@ function setFormStatus(statusNode, message, type = "info") {
 }
 
 function buildEmailBody(fields) {
-  const lines = [];
-
-  if (fields.project && fields.project.trim()) {
-    lines.push(`Project type: ${fields.project.trim()}`);
-  }
-
-  lines.push("");
-  lines.push("Project details:");
-  lines.push(fields.message ? fields.message.trim() : "");
-
-  return lines.join("\n");
+  return [
+    `Name: ${fields.name}`,
+    `Reply email: ${fields.email}`,
+    "",
+    "Message:",
+    fields.message.trim(),
+  ].join("\n");
 }
 
 function buildGmailUrl(fields) {
-  const subject = fields.project
-    ? `New project enquiry: ${fields.project}`
-    : "New project enquiry";
-
-  const body = buildEmailBody(fields);
-
-  // Note: the browser embeds the draft content into the URL query string when
-  // opening Gmail. That means the project details may appear in browser history,
-  // logs, or URL inspection tooling. This is a static-site limitation.
   const gmailBase = "https://mail.google.com/mail/?view=cm&fs=1";
   const params = new URLSearchParams({
-    to: CONTACT_EMAIL,
-    su: subject,
-    body,
+    to: fields.recipient,
+    su: "Message for The Vision Pharmacy",
+    body: buildEmailBody(fields),
   });
 
   return `${gmailBase}&${params.toString()}`;
 }
 
 function buildMailtoUrl(fields) {
-  const subject = fields.project
-    ? `New project enquiry: ${fields.project}`
-    : "New project enquiry";
-
-  const body = buildEmailBody(fields);
   const params = new URLSearchParams({
-    subject,
-    body,
+    subject: "Message for The Vision Pharmacy",
+    body: buildEmailBody(fields),
   });
 
-  return `mailto:${CONTACT_EMAIL}?${params.toString()}`;
-}
-
-function setDirectEmailLink(linkNode, fields) {
-  if (!linkNode) return;
-
-  const url = buildMailtoUrl(fields);
-  linkNode.href = url;
-  linkNode.setAttribute("aria-label", "Open a direct email draft for this enquiry");
+  return `mailto:${encodeURIComponent(fields.recipient)}?${params.toString()}`;
 }
 
 function initContactForm() {
@@ -77,7 +50,6 @@ function initContactForm() {
   if (!form) return;
 
   const status = form.querySelector("[data-form-status]");
-  const directEmailLink = document.querySelector("[data-direct-email-link]");
   let createdAt = Date.now();
 
   form.addEventListener("input", () => {
@@ -123,24 +95,20 @@ function initContactForm() {
     const fields = {
       name: form.elements.name.value.trim(),
       email: form.elements.email.value.trim(),
-      project: form.elements.project.value.trim(),
+      recipient: form.elements.recipient.value,
       message: form.elements.message.value.trim(),
     };
-
-    if (directEmailLink) {
-      setDirectEmailLink(directEmailLink, fields);
-    }
 
     try {
       const gmailUrl = buildGmailUrl(fields);
       const directMailtoUrl = buildMailtoUrl(fields);
-      const popup = window.open(gmailUrl, "_blank", "noopener,noreferrer");
+      const popup = window.open(gmailUrl, "_blank");
 
       if (popup) {
         popup.opener = null;
         setFormStatus(
           status,
-          "A Gmail draft is ready. Review it and click Send. If Gmail did not open, use the direct email option below.",
+          "A Gmail draft is ready. Review it and click Send. You can also use either email address listed on this page.",
           "success"
         );
         return;
@@ -156,7 +124,7 @@ function initContactForm() {
       console.error("Failed to open email client", error);
       setFormStatus(
         status,
-        "Could not open a draft automatically. Please use the direct email link above.",
+        "Could not open a draft automatically. Please use either email address listed on this page.",
         "error"
       );
     }

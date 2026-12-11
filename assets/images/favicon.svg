@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="IRON WILLZ favicon">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Vision Pharmacy favicon">
   <defs>
-    <radialGradient id="gold" cx="30%" cy="20%" r="80%">
-      <stop offset="0%" stop-color="#fff7dd" />
-      <stop offset="35%" stop-color="#f5c76b" />
-      <stop offset="100%" stop-color="#8b6a2b" />
+    <radialGradient id="accent" cx="30%" cy="20%" r="80%">
+      <stop offset="0%" stop-color="#f2dfff" />
+      <stop offset="35%" stop-color="#ff9957" />
+      <stop offset="100%" stop-color="#8b49ad" />
     </radialGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#050509" />
-  <circle cx="32" cy="32" r="22" fill="url(#gold)" />
-  <text x="32" y="39" font-size="18" text-anchor="middle" fill="#050509" font-family="Arial, sans-serif" font-weight="700">W</text>
+  <rect width="64" height="64" rx="14" fill="#100b15" />
+  <circle cx="32" cy="32" r="22" fill="url(#accent)" />
+  <path d="M32 20v24M20 32h24" stroke="#100b15" stroke-width="5" stroke-linecap="round" />
 </svg>
