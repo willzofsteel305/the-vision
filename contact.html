@@ -2,18 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Contact — IRON WILLZ</title>
+    <title>Contact The Vision Pharmacy</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Contact IRON WILLZ for portfolio, product UI, and visual design projects."
+      content="Email The Vision Pharmacy with your questions or concerns."
     />
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Contact — IRON WILLZ" />
+    <meta property="og:title" content="Contact The Vision Pharmacy" />
     <meta
       property="og:description"
-      content="Start a new project with IRON WILLZ. Send details through the contact form."
+      content="We're here to listen. Send The Vision Pharmacy your questions or concerns."
     />
     <meta
       property="og:url"
@@ -24,10 +24,10 @@
       content="https://willzofsteel305.github.io/the-vision/assets/images/social-preview.svg"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Contact — IRON WILLZ" />
+    <meta name="twitter:title" content="Contact The Vision Pharmacy" />
     <meta
       name="twitter:description"
-      content="Start a new project with IRON WILLZ. Send details through the contact form."
+      content="We're here to listen. Send The Vision Pharmacy your questions or concerns."
     />
     <meta
       name="twitter:image"
@@ -36,46 +36,73 @@
     <link rel="stylesheet" href="assets/css/themes.css" />
     <link rel="stylesheet" href="assets/css/main.css" />
     <link rel="stylesheet" href="assets/css/animations.css" />
+    <link rel="stylesheet" href="assets/css/pharmacy.css" />
   </head>
   <body>
     <div class="page">
       <header class="nav">
         <div class="container nav-inner">
           <a href="index.html" class="brand">
-            <div class="brand-mark"></div>
-            <span class="brand-text">IRON WILLZ</span>
+            <img class="brand-mark" src="assets/images/profile.svg" alt="" />
+            <span class="brand-text">THE VISION <span>PHARMACY</span></span>
           </a>
 
           <nav class="nav-links">
             <a href="index.html" class="nav-link">Home</a>
             <a href="about.html" class="nav-link">About</a>
-            <a href="projects.html" class="nav-link">Projects</a>
+            <a href="projects.html" class="nav-link">Our care</a>
             <a href="contact.html" class="nav-link nav-link--active"
               >Contact</a
             >
           </nav>
 
-          <a href="contact.html" class="btn-primary">Book a call</a>
+          <a href="contact.html" class="btn-primary">Talk to our team</a>
         </div>
       </header>
 
       <main>
-        <section class="section">
+        <section class="section contact-section">
           <div class="container">
             <header class="section-header reveal">
               <div>
-                <div class="section-kicker">Contact</div>
+                <div class="section-kicker">We’re listening</div>
                 <h1 class="section-title">
-                  Let's design something that feels like a launch, not a layout.
+                  Your concerns matter. <span>Let’s talk.</span>
                 </h1>
               </div>
               <p class="section-subtitle">
-                Tell me about the project, the stakes, and the feeling you want
-                people to leave with.
+                Send our team a message and we’ll get back to you by email.
+                Please don’t include sensitive health or payment information.
               </p>
             </header>
 
-            <form class="form reveal reveal-delay-1" data-contact-form novalidate>
+            <div class="contact-layout">
+              <aside class="contact-aside reveal">
+                <div class="contact-aside-top">
+                  <img src="assets/images/profile.svg" alt="" />
+                  <div>
+                    <span class="section-kicker">The Vision Pharmacy</span>
+                    <h2>Here for you.</h2>
+                  </div>
+                </div>
+                <p>Choose the inbox that works for you. We’re glad you reached out.</p>
+                <div class="contact-email-list">
+                  <a href="mailto:willzofsteel305@gmail.com">
+                    <span class="contact-email-icon" aria-hidden="true">↗</span>
+                    <span><small>General questions</small>willzofsteel305@gmail.com</span>
+                  </a>
+                  <a href="mailto:psychomillz@proton.me">
+                    <span class="contact-email-icon" aria-hidden="true">↗</span>
+                    <span><small>Private inbox</small>psychomillz@proton.me</span>
+                  </a>
+                </div>
+                <div class="contact-aside-note">
+                  <span aria-hidden="true">✳</span>
+                  <p>For urgent or emergency medical help, contact local emergency services or a healthcare professional.</p>
+                </div>
+              </aside>
+
+            <form class="form contact-form reveal reveal-delay-1" data-contact-form novalidate>
               <div class="form-row">
                 <div class="form-field">
                   <label for="name">Name</label>
@@ -102,22 +129,19 @@
               </div>
 
               <div class="form-field">
-                <label for="project">Project type</label>
-                <input
-                  id="project"
-                  name="project"
-                  type="text"
-                  autocomplete="organization-title"
-                  placeholder="Portfolio, product UI, music‑driven visuals..."
-                />
+                <label for="recipient">Send your message to</label>
+                <select id="recipient" name="recipient" required>
+                  <option value="willzofsteel305@gmail.com">General questions — willzofsteel305@gmail.com</option>
+                  <option value="psychomillz@proton.me">Private inbox — psychomillz@proton.me</option>
+                </select>
               </div>
 
               <div class="form-field">
-                <label for="message">Project details</label>
+                <label for="message">How can we help?</label>
                 <textarea
                   id="message"
                   name="message"
-                  placeholder="Timeline, goals, links, and anything else that matters."
+                  placeholder="Share your question or concern. Please leave out sensitive medical or payment details."
                   minlength="20"
                   required
                 ></textarea>
@@ -135,19 +159,14 @@
               </div>
 
               <p class="form-note">
-                Prefer to reach out directly?
-                <a
-                  href="mailto:willzofsteel305@gmail.com"
-                  data-direct-email-link
-                  >Use direct email</a
-                >.
-                After you complete the form, this link is updated with your
-                project details.
+                Submitting opens a draft in your email app; review it and press
+                Send. Prefer email? Choose either address listed here.
               </p>
               <p class="form-status" data-form-status role="status" aria-live="polite"></p>
 
-              <button type="submit" class="btn-primary">Send enquiry</button>
+              <button type="submit" class="btn-primary">Prepare email <span aria-hidden="true">↗</span></button>
             </form>
+            </div>
           </div>
         </section>
       </main>
@@ -155,7 +174,7 @@
       <footer class="footer">
         <div class="container footer-inner">
           <span
-            >© <span id="year"></span> IRON WILLZ. All rights reserved.</span
+            >© <span id="year"></span> The Vision Pharmacy. Care with you in mind.</span
           >
           <div class="footer-links">
             <a
@@ -164,7 +183,10 @@
               rel="noopener noreferrer"
               >GitHub</a
             >
-            <a href="projects.html">Projects</a>
+            <a href="https://www.instagram.com/willzofsteel305/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.snapchat.com/add/willzofsteel305" target="_blank" rel="noopener noreferrer">Snapchat</a>
+            <a href="https://www.tiktok.com/@willzofsteel305" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href="projects.html">Our care</a>
             <a href="contact.html">Contact</a>
           </div>
         </div>

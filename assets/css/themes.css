@@ -1,17 +1,17 @@
 :root {
-  --bg-main: #050509;
-  --bg-elevated: #0b0b12;
-  --bg-soft: #11111a;
+  --bg-main: #100b15;
+  --bg-elevated: #1c1421;
+  --bg-soft: #261b2d;
 
-  --gold: #f5c76b;
-  --gold-soft: #cfa85a;
-  --gold-deep: #8b6a2b;
+  --gold: #ff843d;
+  --gold-soft: #c2c4cb;
+  --gold-deep: #7d45a3;
 
-  --text-main: #f7f7f7;
-  --text-muted: #a3a3b5;
+  --text-main: #f6f1f7;
+  --text-muted: #b9aebd;
 
-  --border-subtle: rgba(245, 199, 107, 0.18);
-  --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.85);
+  --border-subtle: rgba(194, 196, 203, 0.18);
+  --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.42);
 
   --radius-lg: 22px;
   --radius-md: 14px;
@@ -27,7 +27,10 @@ body {
   margin: 0;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
     "Inter", sans-serif;
-  background: radial-gradient(circle at top, #151520 0, #050509 55%, #020206 100%);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(104, 49, 133, 0.24), transparent 38rem),
+    radial-gradient(ellipse at 95% 16%, rgba(255, 132, 61, 0.08), transparent 30rem),
+    linear-gradient(160deg, #17101d 0%, #100b15 48%, #0c0810 100%);
   color: var(--text-main);
   -webkit-font-smoothing: antialiased;
 }
