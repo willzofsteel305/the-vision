@@ -362,6 +362,11 @@
   border-top-color: rgba(194, 196, 203, 0.13);
 }
 
+.footer-links {
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+}
+
 .footer-links a:hover {
   color: var(--gold);
 }
