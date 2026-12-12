@@ -1,4 +1,8 @@
 const MIN_HUMAN_TIME_MS = 2500;
+const FORM_ENDPOINTS = {
+  "willzofsteel305@gmail.com": "https://formspree.io/f/xaejelap",
+  "psychomillz@proton.me": "https://formspree.io/f/xdezepyl",
+};
 
 function setFormStatus(statusNode, message, type = "info") {
   if (!statusNode) return;
@@ -15,36 +19,6 @@ function setFormStatus(statusNode, message, type = "info") {
   }
 }
 
-function buildEmailBody(fields) {
-  return [
-    `Name: ${fields.name}`,
-    `Reply email: ${fields.email}`,
-    "",
-    "Message:",
-    fields.message.trim(),
-  ].join("\n");
-}
-
-function buildGmailUrl(fields) {
-  const gmailBase = "https://mail.google.com/mail/?view=cm&fs=1";
-  const params = new URLSearchParams({
-    to: fields.recipient,
-    su: "Message for The Vision Pharmacy",
-    body: buildEmailBody(fields),
-  });
-
-  return `${gmailBase}&${params.toString()}`;
-}
-
-function buildMailtoUrl(fields) {
-  const params = new URLSearchParams({
-    subject: "Message for The Vision Pharmacy",
-    body: buildEmailBody(fields),
-  });
-
-  return `mailto:${encodeURIComponent(fields.recipient)}?${params.toString()}`;
-}
-
 function initContactForm() {
   const form = document.querySelector("[data-contact-form]");
   if (!form) return;
@@ -58,8 +32,10 @@ function initContactForm() {
     }
   });
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
+
+    if (form.getAttribute("aria-busy") === "true") return;
 
     const websiteTrap = form.elements.website?.value?.trim();
     if (websiteTrap) {
@@ -93,40 +69,59 @@ function initContactForm() {
     }
 
     const fields = {
-      name: form.elements.name.value.trim(),
-      email: form.elements.email.value.trim(),
       recipient: form.elements.recipient.value,
-      message: form.elements.message.value.trim(),
     };
 
-    try {
-      const gmailUrl = buildGmailUrl(fields);
-      const directMailtoUrl = buildMailtoUrl(fields);
-      const popup = window.open(gmailUrl, "_blank");
-
-      if (popup) {
-        popup.opener = null;
-        setFormStatus(
-          status,
-          "A Gmail draft is ready. Review it and click Send. You can also use either email address listed on this page.",
-          "success"
-        );
-        return;
-      }
-
-      window.location.href = directMailtoUrl;
+    const endpoint = FORM_ENDPOINTS[fields.recipient];
+    if (!endpoint) {
       setFormStatus(
         status,
-        "A direct email draft is opening. Review it and click Send.",
-        "success"
-      );
-    } catch (error) {
-      console.error("Failed to open email client", error);
-      setFormStatus(
-        status,
-        "Could not open a draft automatically. Please use either email address listed on this page.",
+        "Please choose a valid email address before sending.",
         "error"
       );
+      return;
+    }
+
+    const submitButton = form.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton.textContent;
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending…";
+    form.setAttribute("aria-busy", "true");
+    setFormStatus(status, "Sending your message…");
+
+    try {
+      const formData = new FormData(form);
+      formData.set("_subject", "Message for The Vision Pharmacy");
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+        },
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error(`Formspree returned status ${response.status}`);
+      }
+
+      setFormStatus(
+        status,
+        "Your message has been sent. Thank you for getting in touch.",
+        "success"
+      );
+      form.reset();
+      createdAt = Date.now();
+    } catch (error) {
+      console.error("Failed to submit contact form", error);
+      setFormStatus(
+        status,
+        "Your message could not be sent. Please try again or email us using the addresses listed on this page.",
+        "error"
+      );
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = originalButtonText;
+      form.setAttribute("aria-busy", "false");
     }
   });
 }
