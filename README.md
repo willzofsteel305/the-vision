@@ -29,13 +29,15 @@ Edit the static cards in `projects.html` to update the care and wellness informa
 
 ## Contact form behavior
 
-`contact.html` lets visitors choose either inbox and prepares an email draft (no backend required):
+`contact.html` submits messages directly to Formspree without opening an email app:
 
 - validates required fields client-side
 - includes a honeypot field + minimum submit delay as lightweight spam protection
-- opens Gmail compose with the selected address, subject, and message (or falls back to the visitor's default email app)
+- routes each selected inbox to its own Formspree endpoint
+- reports success and failure states in-page
 - lists both email addresses as direct `mailto:` links
-- shows success/error status text in-page
+
+The endpoint IDs are configured in `assets/js/contact.js`. Each Formspree form must be active and configured to deliver to its corresponding verified inbox.
 
 ## Deployment notes
 
